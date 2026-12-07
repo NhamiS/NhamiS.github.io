@@ -2,179 +2,49 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your classes, deadlines, and study plans in one place.">
   <title>UNCO Student Study Planner</title>
   <link rel="stylesheet" href="css/main.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <h1>UNCO Student Study Planner</h1>
-    <p>Stay organized. Stay on track.</p>
-  </header>
-  
+<a class="skip-link" href="#main">Skip to content</a>
+<aside class="sidebar">
+  <a class="brand" href="#dashboard"><span class="brand-mark">U</span><span>UNCO<span class="brand-sub">STUDY PLANNER</span></span></a>
+  <p class="nav-label">YOUR WORKSPACE</p>
   <nav aria-label="Main navigation">
-    <a href="#dashboard">Dashboard</a>
-    <a href="#classes">Classes</a>
-    <a href="#assignments">Assignments</a>
-    <a href="#calendar">Calendar</a>
+    <a href="#dashboard"><span aria-hidden="true">◫</span> Dashboard</a>
+    <a href="#classes"><span aria-hidden="true">▤</span> My classes</a>
+    <a href="#assignments"><span aria-hidden="true">☑</span> Assignments</a>
+    <a href="#calendar"><span aria-hidden="true">▦</span> Calendar</a>
   </nav>
-  
-  <main>
-    <section id="dashboard">
-      <h2>Student Dashboard</h2>
-      <p>Welcome to your study planner!</p>
-
-      <div class="dashboard-grid">
-        <div class="card">
-          <h3>Today's Schedule</h3>
-          <ul id="todaySchedule"></ul>
-        </div>
-
-        <div class="card">
-          <h3>Semester Progress</h3>
-          <progress id="progressBar"
-                    value="0" max="100"></progress>
-          <p id="progressText">0% complete</p>
-        </div>
-
-        <div class="card">
-          <h3>Upcoming Assignments</h3>
-          <ul id="upcomingAssignments"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="classes">
-      <h2>My Classes</h2>
-
-      <form id="classForm" class="card">
-        <h3>Add a Class</h3>
-
-        <label for="className">Class Name</label>
-        <input id="className" required
-               placeholder="Web Programming">
-
-        <label for="courseCode">Course Code</label>
-        <input id="courseCode" required
-               placeholder="BACS 350">
-
-        <label for="classColor">Class Color</label>
-        <input id="classColor" type="color"
-               value="#2563eb">
-
-        <label for="professor">Professor</label>
-        <input id="professor"
-               placeholder="Professor Smith">
-
-        <label for="location">Room / Location</label>
-        <input id="location"
-               placeholder="Ross Hall">
-
-        <label for="schedule">Meeting Schedule</label>
-        <input id="schedule"
-               placeholder="MWF 10:00 AM">
-
-        <button type="submit">Add Class</button>
-      </form>
-      
-     <div id="classList" class="card-grid"></div>
-    </section>
-
-    <section id="assignments">
-      <h2>Assignment Tracker</h2>
-
-      <form id="assignmentForm" class="card">
-        <h3>Create Assignment</h3>
-
-        <label for="assignmentName">
-          Assignment Name
-        </label>
-        <input id="assignmentName" required
-               placeholder="Web Project">
-
-        <label for="assignmentClass">Class</label>
-        <select id="assignmentClass" required>
-          <option value="">Select a class</option>
-        </select>
-
-        <label for="dueDate">Due Date</label>
-        <input id="dueDate" type="date" required>
-
-        <label for="priority">Priority</label>
-        <select id="priority">
-          <option>High</option>
-          <option selected>Medium</option>
-          <option>Low</option>
-        </select>
-
-        <button type="submit">Add Assignment</button>
-      </form>
-
-      <div class="card">
-        <h3>My Assignments</h3>
-
-        <label for="statusFilter">Filter by Status</label>
-        <select id="statusFilter">
-          <option value="all">All</option>
-          <option value="todo">To Do</option>
-          <option value="inprogress">In Progress</option>
-          <option value="done">Done</option>
-        </select>
-
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Assignment</th>
-                <th>Class</th>
-                <th>Due Date</th>
-                <th>Priority</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="assignmentList"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section id="calendar">
-      <h2>Study Calendar</h2>
-
-      <div class="card">
-        <div class="calendar-controls">
-          <button id="previousDate" type="button">
-            Previous
-          </button>
-
-          <h3 id="calendarTitle"></h3>
-
-          <button id="nextDate" type="button">
-            Next
-          </button>
-        </div>
-
-        <label for="calendarView">Calendar View</label>
-        <select id="calendarView">
-          <option value="month">Month</option>
-          <option value="week">Week</option>
-          <option value="day">Day</option>
-        </select>
-
-        <div id="calendarContent"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>UNCO Student Study Planner | BACS350</p>
-    <p>Corey Smith | Joshua Boadu | Nhami Seng</p>
-  </footer>
+  <div class="sidebar-note"><span class="small-gold">ONE STEP AT A TIME</span><h3>Make room for<br>your best work.</h3><p>A little planning today.<br>A clearer head tomorrow.</p></div>
+  <div class="sidebar-bottom">BACS 350 · Student project</div>
+</aside>
+<div class="workspace">
+<header class="topbar"><span>Student workspace</span><div><span id="currentDate"></span><span class="avatar" aria-label="Student">U</span></div></header>
+<main id="main">
+  <section id="dashboard" class="page-section">
+    <div class="section-heading"><div><p class="eyebrow">A LITTLE STRUCTURE. A LOT MORE FOCUS.</p><h1>Your semester, together.</h1><p class="muted">Keep your classes close and your next steps clear.</p></div><a class="button" href="#assignments">+ New assignment</a></div>
+    <div class="hero"><div><span class="small-gold">LET’S MAKE PROGRESS</span><h2 id="heroTitle">A fresh start for your semester.</h2><p id="heroText">Add your first class, then give your deadlines a home.</p><a href="#classes" class="button gold">Manage my classes</a></div><div class="hero-art" aria-hidden="true"><div class="orbit"></div><div class="paper"><span>THE PLAN</span><i></i><i></i><i></i><b>✓</b></div><span class="spark">✦</span></div></div>
+    <div class="stats"><article class="stat"><span>Classes this semester</span><strong id="classCount">0</strong><small>Your learning lineup</small></article><article class="stat"><span>Open assignments</span><strong id="openCount">0</strong><small id="overdueCount">No overdue assignments</small></article><article class="stat"><span>Completed assignments</span><strong id="doneCount">0</strong><small>Every step counts</small></article><article class="stat"><span>Assignment progress</span><strong id="progressText">0%</strong><progress id="progressBar" value="0" max="100" aria-label="Assignment completion"></progress></article></div>
+    <div class="dashboard-grid"><article class="card"><div class="card-heading"><h2>Today’s classes</h2><span class="tag">YOUR DAY</span></div><ul id="todaySchedule" class="clean-list"></ul></article><article class="card"><div class="card-heading"><h2>Next on your list</h2><a href="#assignments">View all</a></div><ul id="upcomingAssignments" class="clean-list"></ul></article></div>
+  </section>
+  <section id="classes" class="page-section">
+    <div class="section-heading"><div><p class="eyebrow">BUILD YOUR ROUTINE</p><h2>My classes</h2><p class="muted">Your courses, people, and places—all together.</p></div></div>
+    <div class="split-layout"><form id="classForm" class="card form-card"><h3 id="classFormTitle">Add a class</h3><input id="classId" type="hidden"><label for="className">Class name</label><input id="className" required maxlength="100" placeholder="Web Programming"><div class="form-row"><div><label for="courseCode">Course code</label><input id="courseCode" required maxlength="30" placeholder="BACS 350"></div><div><label for="classColor">Class color</label><input id="classColor" type="color" value="#487b82"></div></div><label for="professor">Professor</label><input id="professor" maxlength="100" placeholder="Professor Smith"><label for="location">Room / location</label><input id="location" maxlength="100" placeholder="Ross Hall"><fieldset><legend>Meeting days</legend><div id="meetingDays" class="days"><label><input type="checkbox" value="1">M</label><label><input type="checkbox" value="2">Tu</label><label><input type="checkbox" value="3">W</label><label><input type="checkbox" value="4">Th</label><label><input type="checkbox" value="5">F</label><label><input type="checkbox" value="6">Sa</label><label><input type="checkbox" value="0">Su</label></div></fieldset><label for="classTime">Meeting time (optional)</label><input id="classTime" type="time"><div class="form-actions"><button type="submit" id="classSubmit">Add class</button><button type="button" id="cancelClass" class="secondary" hidden>Cancel</button></div></form><div id="classList" class="card-grid"></div></div>
+  </section>
+  <section id="assignments" class="page-section">
+    <div class="section-heading"><div><p class="eyebrow">SMALL STEPS, BIG PROGRESS</p><h2>Assignment tracker</h2><p class="muted">Know what’s next. Enjoy checking it off.</p></div></div>
+    <form id="assignmentForm" class="card"><h3 id="assignmentFormTitle">Create an assignment</h3><input id="assignmentId" type="hidden"><div class="assignment-fields"><div><label for="assignmentName">Assignment name</label><input id="assignmentName" required maxlength="150" placeholder="Final web project"></div><div><label for="assignmentClass">Class</label><select id="assignmentClass" required></select></div><div><label for="dueDate">Due date</label><input id="dueDate" type="date" required></div><div><label for="priority">Priority</label><select id="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div></div><div class="form-actions"><button type="submit" id="assignmentSubmit">Add assignment</button><button type="button" id="cancelAssignment" class="secondary" hidden>Cancel</button><span id="assignmentHint" class="muted"></span></div></form>
+    <div class="card assignment-table"><div class="card-heading"><h3>My assignments</h3><div class="filters"><label class="sr-only" for="searchAssignments">Search assignments</label><input id="searchAssignments" type="search" placeholder="Search assignments…"><label class="sr-only" for="statusFilter">Filter by status</label><select id="statusFilter"><option value="all">All statuses</option><option value="todo">To do</option><option value="inprogress">In progress</option><option value="done">Done</option></select></div></div><div class="table-wrapper"><table><thead><tr><th scope="col">Assignment</th><th scope="col">Class</th><th scope="col">Due date</th><th scope="col">Priority</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead><tbody id="assignmentList"></tbody></table></div></div>
+  </section>
+  <section id="calendar" class="page-section"><div class="section-heading"><div><p class="eyebrow">SEE THE BIGGER PICTURE</p><h2>Study calendar</h2><p class="muted">Class meetings and assignment deadlines in one view.</p></div></div><div class="card"><div class="calendar-controls"><div><button id="previousDate" class="secondary" aria-label="Previous period">Previous</button><button id="todayDate" class="secondary">Today</button><button id="nextDate" class="secondary" aria-label="Next period">Next</button></div><h3 id="calendarTitle" aria-live="polite"></h3><div><label class="sr-only" for="calendarView">Calendar view</label><select id="calendarView"><option value="month">Month</option><option value="week">Week</option><option value="day">Day</option></select></div></div><div id="calendarContent"></div></div></section>
+  <section class="backup card" aria-labelledby="backupTitle"><div><h3 id="backupTitle">Your plan, safely in your hands.</h3><p class="muted">Saved in this browser. Export a backup to keep a copy or move devices.</p></div><div class="form-actions"><button id="exportData" class="secondary">Export backup</button><button id="importData" class="secondary">Import backup</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></section>
+  <p id="notice" role="status" aria-live="polite"></p>
+</main>
+<footer><span>UNCO Student Study Planner · BACS 350</span><span>Corey Smith · Joshua Boadu · Nhami Seng</span></footer>
+</div>
 </body>
 </html>
-  
-
-    
