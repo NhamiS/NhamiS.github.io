@@ -16,6 +16,9 @@ app.js — Planner state management, rendering, filtering, calendar views, and b
 Live site {link}
 https://nhamis.github.io/
 
+Project Demo 
+Demo Video {https://drive.google.com/file/d/1tygIEk-r04IuRsVcn3uqccnaDrm7ccvH/view?usp=drive_link}
+
 Contributors
 Corey Smith (Coreys13)
 Joshua Boadu (Pope03)
